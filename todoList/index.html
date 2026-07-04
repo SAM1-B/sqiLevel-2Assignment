@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+  </head>
+  <body onload="loadMe()">
+    <div
+      class="w-100 justify-content-center align-items-center d-flex"
+      style="height: 100vh"
+    >
+      <div class="col-sm-10 col-md-5 col-lg-5 shadow d-block p-3">
+        <div id="alert"></div>
+
+        <label for=""><b class="text-primary">Add Item</b></label
+        ><br />
+        <input
+          type="text"
+          placeholder=""
+          id="inputField"
+          class="w-75 p-2 rounded outline-0 border-1 shadow my-3"
+        />
+        <button class="btn btn-primary" onclick="addItems()">Add</button>
+
+        <div id="displayItems"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    // MODAL
+    <!-- =========================================================== -->
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <input
+              type="text"
+              placeholder=""
+              class="form-control shadow p-2"
+              id="newUserInput"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="editSavedInput()"
+              data-bs-dismiss="modal"
+            >
+              Save changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+
+  <script
+    type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/toastify-js"
+  ></script>
+
+  <script>
+    const alertMe = document.getElementById("alert");
+    const getItem = localStorage.getItem("item");
+
+    const arrayBox = JSON.parse(getItem) || [];
+    let displayItems = document.getElementById("displayItems");
+
+    let editIndex;
+
+    function addItems() {
+      if (inputField.value.trim() == "") {
+        // alertMe.innerHTML =`<div class="bg-danger text-white p-2 rounded text-center">
+        // Kindly input valid character! </div>`;
+        toast("Empty or invalid input", "#000", " #f00");
+        // setTimeout(() => {
+        //    alertMe.style.display='none';
+        // }, 1000);
+      } else {
+        displayItems.innerHTML = "";
+        arrayBox.push(inputField.value);
+        const save = JSON.stringify(arrayBox);
+        localStorage.setItem("item", save);
+
+        console.log(arrayBox);
+        loopMe();
+        inputField.value = "";
+      }
+    }
+
+    //===========================================
+    // EDIT
+    //===========================================
+
+    function edit(index) {
+      editIndex = index;
+      newUserInput.value = arrayBox[index];
+    }
+
+    function editSavedInput( ) {
+      const userInput = newUserInput.value;
+      if (userInput.trim() == '') {
+        alert("Input cannot be empty.")
+      } else {
+        arrayBox.splice(editIndex, 1, userInput);
+        // function for  local storage
+          const save = JSON.stringify(arrayBox);
+          localStorage.setItem("item", save);
+        loopMe()
+      }
+    }
+
+    //===========================================
+    // DELETE
+    //===========================================
+
+    function deleteMe(index) {
+      displayItems.innerHTML = "";
+      arrayBox.splice(index, 1);
+      const save = JSON.stringify(arrayBox);
+      localStorage.setItem("item", save);
+
+      console.log(arrayBox);
+      loopMe();
+    }
+
+    // =================================================
+    // ONLOAD
+
+    function loadMe() {
+      loopMe();
+    }
+
+    // ======================================================
+    //LOOP SECTION
+
+    function loopMe() {
+      displayItems.innerHTML = ''
+      for (let i = 0; i < arrayBox.length; i++) {
+        const element = arrayBox[i];
+
+        displayItems.innerHTML += `<p>${i + 1}. ${element} 
+                <button class="btn btn-warning" onclick="edit(${i})" data-bs-toggle="modal" 
+                data-bs-target="#exampleModal"  >Edit</button> 
+                <button class="btn btn-danger" onclick="deleteMe(${i})">Delete</button></p>`;
+      }
+    }
+  </script>
+
+  <!-- ===================================================== -->
+  <!-- TOASTIFY -->
+
+  <script>
+    function toast(text, background, color) {
+      Toastify({
+        text: text,
+        duration: 3000,
+        destination: "",
+        newWindow: true,
+        close: true,
+        gravity: "top", // `top` or `bottom`
+        position: "center", // `left`, `center` or `right`
+        stopOnFocus: true, // Prevents dismissing of toast on hover
+        style: {
+          background: background,
+          color: color,
+        },
+        onClick: function () {}, // Callback after click
+      }).showToast();
+    }
+  </script>
+</html>
+''

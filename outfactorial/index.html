@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Factorial Calculator</h1>
+            <p>Calculate the factorial of any number</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form onsubmit="calculate(event)">
+            <div class="form-group">
+                <label for="inputNumber">Enter a Number</label>
+                <input 
+                    type="number" 
+                    id="inputNumber" 
+                    placeholder="e.g., 5"
+                    min="0"
+                    max="170"
+                    required
+                >
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-calculate">Calculate</button>
+                <button type="button" class="btn-clear" onclick="clearCalculator()">Clear</button>
+            </div>
+        </form>
+
+        <div class="result-container" id="resultContainer">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="result"></div>
+        </div>
+
+        <div class="history">
+            <div class="history-header">
+                <h3 style="margin-right: 10px;">Calculation History</h3>
+                <button type="button" class="btn-clear-history" onclick="clearHistory()">Clear</button>
+            </div>
+            <ul class="history-list" id="historyList">
+                <li class="no-history">No calculations yet</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let calculationHistory = [];
+
+        function calculate(event) {
+            event.preventDefault();
+            clearError();
+
+            const input = document.getElementById('inputNumber').value.trim();
+            const num = parseInt(input);
+
+            // Validation
+            if (input === '' || isNaN(num)) {
+                showError('Please enter a valid number');
+                return;
+            }
+
+            if (num < 0) {
+                showError('Please enter a non-negative number');
+                return;
+            }
+
+            if (num > 170) {
+                showError('Number must be 170 or less');
+                return;
+            }
+
+            if (!Number.isInteger(num)) {
+                showError('Please enter a whole number');
+                return;
+            }
+
+            // Calculate factorial
+            let result = 1;
+            for (let i = num; i >= 1; i--) {
+                result *= i;
+            }
+
+            // Display result
+            displayResult(result);
+
+            // Add to history
+            addToHistory(num, result);
+
+            // Clear input
+            document.getElementById('inputNumber').value = '';
+            document.getElementById('inputNumber').focus();
+        }
+
+        function displayResult(result) {
+            const resultContainer = document.getElementById('resultContainer');
+            const resultElement = document.getElementById('result');
+            
+            resultElement.textContent = result.toLocaleString();
+            resultContainer.classList.add('show');
+        }
+
+        function addToHistory(num, result) {
+            calculationHistory.unshift({ num, result });
+            
+            // Keep only last 10 calculations
+            if (calculationHistory.length > 10) {
+                calculationHistory.pop();
+            }
+
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+            
+            if (calculationHistory.length === 0) {
+                historyList.innerHTML = '<li class="no-history">No calculations yet</li>';
+                return;
+            }
+
+            historyList.innerHTML = calculationHistory.map((item, index) => `
+                <li class="history-item">
+                    <span class="history-number">${item.num}!</span>
+                    <span class="history-result">${item.result.toLocaleString()}</span>
+                </li>
+            `).join('');
+        }
+
+        function clearCalculator() {
+            document.getElementById('inputNumber').value = '';
+            document.getElementById('inputNumber').focus();
+            document.getElementById('resultContainer').classList.remove('show');
+            clearError();
+        }
+
+        function clearHistory() {
+            calculationHistory = [];
+            updateHistoryDisplay();
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function clearError() {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.classList.remove('show');
+        }
+
+        // Focus on input on page load
+        window.addEventListener('load', () => {
+            document.getElementById('inputNumber').focus();
+        });
+    </script>
+</body>
+</html>

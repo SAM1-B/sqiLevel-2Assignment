@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        #inputField {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        #inputField:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #show {
+            margin-top: 35px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 600;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.3);
+            animation: popIn 0.5s ease-out;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #ff6b6b !important;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            #inputField,
+            button {
+                padding: 12px;
+                font-size: 1em;
+            }
+
+            #show {
+                font-size: 1.1em;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Factorial Calculator</h1>
+            <p class="subtitle">Find the factorial of any number</p>
+        </header>
+
+        <div class="input-group">
+            <label for="inputField">Enter a number:</label>
+            <input type="number" id="inputField" placeholder="e.g., 5" min="0">
+        </div>
+
+        <button onclick="calcMe()">Calculate Factorial</button>
+
+        <div id="show"></div>
+    </div>
+
+    <script>
+        const show = document.getElementById('show');
+        const inputField = document.getElementById('inputField');
+
+        const calcMe = () => {
+            const inputValue = inputField.value.trim();
+
+            if (inputValue === '') {
+                show.innerHTML = '<span class="error">Please enter a number</span>';
+                return;
+            }
+
+            const num = parseInt(inputValue);
+
+            if (num < 0) {
+                show.innerHTML = '<span class="error">Factorial is not defined for negative numbers</span>';
+                return;
+            }
+
+            if (!Number.isInteger(num)) {
+                show.innerHTML = '<span class="error">Please enter a whole number</span>';
+                return;
+            }
+
+            let result = 1;
+            for (let i = num; i >= 1; i--) {
+                result *= i;
+            }
+
+            show.innerHTML = `The Factorial of ${num} = <strong>${result}</strong>`;
+        };
+
+        // Allow Enter key to calculate
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                calcMe();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+USER DATABASE
+id
+name
+email
+password
+role
+
+
+
+STUDENT DATABASE
+id
+matric_no
+fullname
+department_id
+faculty_id
+level
+session
+
+
+
+DATABASE DEPARTMENT
+id
+department_name
+faculty_id
+
+
+
+DATABASE FACULTY
+id
+faculty_name
+
+
+DATABASE COURSES
+id
+course_code
+course_title
+unit
+semester
+department_id
+
+
+DATABASE REGISTRATION
+id
+student_id
+course_id
+session
+semester
+
+
+
+
+DATABASE RESULTS
+
+id
+student_id
+course_id
+ca_score
+exam_score
+total
+grade
+grade_point
+remark
+
+/////////////////////////////////////////////////////
+
+11. Recommended Tech Stack
+
+Since you already do web development, this stack is beginner-friendly and powerful.
+
+Frontend
+HTML
+CSS
+JavaScript
+Bootstrap
+
+Later:
+
+React
+
+/////////////////////////////////////////////////
+Backend
+
+Choose one:
+
+Option 1 (Recommended for you)
+PHP
+MySQL
+Option 2
+Node.js
+MongoDB
+
+/////////////////////////////////////////
+12. Important PHP Skills You’ll Need
+
+You should understand:
+
+CRUD operations
+Sessions
+Authentication
+File uploads
+SQL joins
+Prepared statements
+Loops
+Functions
+OOP PHP
+
+///////////////////////////////////////////////////
+
+13. Security Features
+
+Very important because student data is sensitive.
+
+Add:
+Password hashing
+Prepared SQL statements
+CSRF protection
+Input validation
+Role permissions
+
+////////////////////////////////////////////
+
+14. UI Pages Needed
+Public Pages
+Login page
+Forgot password
+
+Admin Pages
+Dashboard
+Manage students
+Manage lecturers
+Manage courses
+Manage departments
+
+Lecturer Pages
+Upload scores
+View assigned courses
+
+Student Pages
+View results
+Print result
+View GPA
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+15. PDF Result Printing
+
+You’ll need:
+
+Result sheet generation
+Official formatting
+School logo
+Signature section
+PHP Libraries:
+TCPDF
+DomPDF
+
+///////////////////////////////////////////
+
+16. Additional Features That Will Make It Powerful
+Smart Features
+Excel result upload
+Result analytics
+GPA charts
+Automatic transcript generation
+SMS/email notification
+Course adviser approval
+Multi-campus support
+
+///////////////////////////////////////
+
+18. Development Phases (Recommended)
+Phase 1
+
+Authentication system
+
+Phase 2
+
+Student management
+
+Phase 3
+
+Course management
+
+Phase 4
+
+Result upload
+
+Phase 5
+
+GPA/CGPA engine
+
+Phase 6
+
+PDF generation
+
+Phase 7
+
+Approval workflow
+
+Phase 8
+
+Optimization & security
+
+//////////////////////////////////////
+FOLDER STRUCTURE
+  grading-app/
+│
+├── admin/
+├── lecturer/
+├── student/
+├── includes/
+├── uploads/
+├── assets/
+├── database/
+├── auth/
+└── index.php
+
+///////////////////////////////////////
+23. Most Important Advice
+
+Do NOT start by building everything at once.
+
+Start with:
+
+Login system
+Student CRUD
+Course CRUD
+Result upload
+GPA calculation
+
+Then improve gradually.

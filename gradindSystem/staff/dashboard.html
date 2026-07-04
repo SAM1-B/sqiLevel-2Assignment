@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lautech Grading System - Login</title>
+    <link rel="stylesheet" href="../styleLogin.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body class="d-block">
+    
+    <header class="w-100 ">
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0b207b;">
+            <div class="container">
+                <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap"></i> LAUTECH</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="addStudents.html">Add students</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="addCourses.html">Add courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="uploadScores.html">Upload scores</a>
+                        </li> -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="cgpaCalc.html"><i class="fas fa-calculator me-2"></i>Calculate GPA</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        </header>
+
+        
+
+<!-- OPERATIONAL BUTTONS -->
+<section class="dashboard d-flex align-items-center justify-content-center container gap-3" style="min-height: 80vh;">
+    <div>
+        <button class="btn btn-light mb-3 w-100 p-3" onclick="location.href='addStudents.html'"><i class="fas fa-user-plus me-2"></i>Add students</button>
+        <button class="btn btn-light mb-3 w-100 p-3" onclick="location.href='addCourses.html'"><i class="fas fa-book me-2"></i>Add courses</button>
+    </div>
+    <div>
+        <button class="btn btn-light mb-3 w-100 p-3" onclick="location.href='uploadScores.html'"><i class="fas fa-upload me-2"></i>Upload scores</button>
+        <button class="btn btn-light mb-3 w-100 p-3" onclick="location.href='cgpaCalc.html'"><i class="fas fa-calculator me-2"></i>Calculate GPA</button>
+    </div>
+</section>
+
+
+
+
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

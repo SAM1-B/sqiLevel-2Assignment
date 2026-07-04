@@ -1,0 +1,75 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+/* Main container */
+.characterCounter {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Character count display */
+#showCount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4a5568;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Textarea styling */
+#textarea {
+    width: 100%;
+    height: 200px;
+    padding: 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+    color: #2d3748;
+    outline: none;
+}
+
+#textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: #ffffff;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .characterCounter {
+        padding: 30px 20px;
+    }
+
+    #showCount {
+        font-size: 2rem;
+    }
+
+    #textarea {
+        height: 150px;
+        font-size: 1rem;
+    }
+}

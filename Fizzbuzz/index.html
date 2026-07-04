@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FizzBuzz Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .input-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+            animation: slideUp 0.6s ease-out 0.2s backwards;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            width: 100%;
+            font-size: 1.1em;
+        }
+
+        #inputField {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            font-size: 1.05em;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        #inputField:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            height: 50px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .legend {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.6s ease-out 0.3s backwards;
+        }
+
+        .legend h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .legend-fizzbuzz {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: rgba(245, 87, 108, 0.5);
+        }
+
+        .legend-fizz {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-color: rgba(0, 242, 254, 0.5);
+        }
+
+        .legend-buzz {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            border-color: rgba(56, 249, 215, 0.5);
+        }
+
+        .legend-number {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border-color: rgba(254, 225, 64, 0.5);
+            color: #333;
+        }
+
+        .results-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        #show {
+            display: contents;
+        }
+
+        #show p {
+            padding: 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.05em;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: popIn 0.4s ease-out forwards;
+            opacity: 0;
+            border: none;
+        }
+
+        #show p:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FIZZBUZZ - Pink/Red gradient */
+        #show p[style*="red"] {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+            color: white !important;
+        }
+
+        /* FIZZ - Cyan gradient */
+        #show p[style*="green"] {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+            color: white !important;
+        }
+
+        /* BUZZ - Green gradient */
+        #show p[style*="blue"] {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+            color: white !important;
+        }
+
+        /* Regular numbers - Orange/Yellow gradient */
+        #show p[style*="purple"] {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%) !important;
+            color: #333 !important;
+            font-weight: 700;
+        }
+
+        /* Staggered animations */
+        #show p:nth-child(1) { animation-delay: 0.05s; }
+        #show p:nth-child(2) { animation-delay: 0.1s; }
+        #show p:nth-child(3) { animation-delay: 0.15s; }
+        #show p:nth-child(4) { animation-delay: 0.2s; }
+        #show p:nth-child(5) { animation-delay: 0.25s; }
+        #show p:nth-child(n+6) { animation-delay: 0.3s; }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            font-size: 0.95em;
+            opacity: 0.8;
+            animation: slideUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .results-title {
+            color: white;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            text-align: center;
+            animation: slideUp 0.6s ease-out 0.25s backwards;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .input-section {
+                padding: 30px 20px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            #inputField,
+            button {
+                width: 100%;
+            }
+
+            .results-wrapper {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 10px;
+            }
+
+            #show p {
+                padding: 15px;
+                font-size: 1em;
+            }
+
+            .legend-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .input-section {
+                padding: 20px 15px;
+            }
+
+            .results-wrapper {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 8px;
+            }
+
+            #show p {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+
+            .results-title {
+                font-size: 1.4em;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 FizzBuzz Generator</h1>
+            <p class="subtitle">Enter a number and generate your FizzBuzz sequence</p>
+        </header>
+
+        <div class="input-section">
+            <label for="inputField">Enter a number:</label>
+            <div class="input-group">
+                <input type="number" id="inputField" placeholder="e.g., 50" min="1">
+                <button onclick="send()">Generate</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>📋 Legend</h3>
+            <div class="legend-grid">
+                <div class="legend-item legend-fizzbuzz">🔴 FizzBuzz (÷3 & ÷5)</div>
+                <div class="legend-item legend-fizz">🔵 Fizz (÷3)</div>
+                <div class="legend-item legend-buzz">🟢 Buzz (÷5)</div>
+                <div class="legend-item legend-number">🟡 Regular Numbers</div>
+            </div>
+        </div>
+
+        <div class="results-title" id="resultsTitle"></div>
+
+        <div class="results-wrapper">
+            <p id="show"></p>
+        </div>
+
+        <footer>
+            <p>✨ Interactive FizzBuzz Challenge | Test with any number!</p>
+        </footer>
+    </div>
+
+    <script>
+        function send() {
+            let inputFieldValue = document.getElementById('inputField').value;
+            let show = document.getElementById('show');
+            let resultsTitle = document.getElementById('resultsTitle');
+
+            // Clear previous results
+            show.innerHTML = '';
+
+            // Validation
+            if (inputFieldValue === '' || inputFieldValue <= 0) {
+                resultsTitle.innerHTML = '';
+                alert('Please enter a valid positive number');
+                return;
+            }
+
+            resultsTitle.innerHTML = `Results (1 to ${inputFieldValue})`;
+
+            for (let i = 1; i <= inputFieldValue; i++) {
+                if (i % 3 == 0 && i % 5 == 0) {
+                    show.innerHTML += `<p style="color:red;">${i}. FIZZBUZZ</p>`;
+                } else if (i % 3 == 0) {
+                    show.innerHTML += `<p style="color:green;">${i}. FIZZ</p>`;
+                } else if (i % 5 == 0) {
+                    show.innerHTML += `<p style="color:blue;">${i}. BUZZ</p>`;
+                } else {
+                    show.innerHTML += `<p style="color:purple;">${i}</p>`;
+                }
+            }
+        }
+
+        // Allow Enter key to generate
+        document.getElementById('inputField').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                send();
+            }
+        });
+    </script>
+</body>
+</html>
